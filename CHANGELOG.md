@@ -25,7 +25,7 @@ reclaimed), **scratch** (a hypothesis-test build that never held a real number).
 >   through `rules-version.ps1 -Action bump`, both of which take their arithmetic from that same
 >   tool. A number typed by hand is wrong until the tool agrees.
 
-## 1.2.5 - 2026-12-19 - untested
+## 1.2.5 - 2026-12-19 - working
 
 ### Fixed
 - The installer pre-selects the build for your game version. Both options were offered without a game-version check, so the wrong one could be pre-selected.
