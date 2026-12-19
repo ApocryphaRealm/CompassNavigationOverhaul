@@ -25,6 +25,12 @@ reclaimed), **scratch** (a hypothesis-test build that never held a real number).
 >   through `rules-version.ps1 -Action bump`, both of which take their arithmetic from that same
 >   tool. A number typed by hand is wrong until the tool agrees.
 
+## 1.2.5 - 2026-12-19 - untested
+
+### Fixed
+- The installer pre-selects the build for your game version. Both options were offered without a game-version check, so the wrong one could be pre-selected.
+- A custom map marker placed while Flat World Map Framework is installed showed a distance about ten times too far, with an arrow saying it was above you. That mod raises the world map, and the game stores the marker at the raised height (180000 units up). A marker higher than any land is now measured from the ground: the land's height where it is loaded, your own height where it is not.
+
 ## 1.2.4 - 2026-11-23 - working
 
 ### Fixed

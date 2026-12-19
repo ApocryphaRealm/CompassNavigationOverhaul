@@ -74,10 +74,39 @@ namespace util
 		return position;
 	}
 
+	// Where a marker stands as a traveller sees it. A map mod that raises the world map (Flat World Map Framework) makes
+	// the game store the player's custom marker at the raised map's height: read in game 2026-12-19, 180000 units up, so
+	// a marker 850 ft away read 8471 ft with an "above you" arrow. No land comes near that, so a marker that far above the
+	// player is put back on the ground: the land's height where it is loaded, the player's own height where it is not.
+	inline RE::NiPoint3 GetMarkerPosition(const RE::PlayerCharacter* a_player, const RE::TESObjectREFR* a_marker)
+	{
+		constexpr float noLandIsThisHigh = 100000.0F;
+
+		RE::NiPoint3 playerPos = GetRealPosition(a_player);
+		RE::NiPoint3 markerPos = GetRealPosition(a_marker);
+
+		if (markerPos.z - playerPos.z > noLandIsThisHigh)
+		{
+			RE::NiPoint3 ground = a_marker->GetPosition();
+			float landHeight = 0.0F;
+			auto* tes = RE::TES::GetSingleton();
+			if (tes && tes->GetLandHeight(ground, landHeight) && std::abs(landHeight) < noLandIsThisHigh)
+			{
+				markerPos.z += landHeight - ground.z;
+			}
+			else
+			{
+				markerPos.z = playerPos.z;
+			}
+		}
+
+		return markerPos;
+	}
+
 	inline float GetDistanceBetween(const RE::PlayerCharacter* a_player, const RE::TESObjectREFR* a_marker)
 	{
 		RE::NiPoint3 playerPos = GetRealPosition(a_player);
-		RE::NiPoint3 markerPos = GetRealPosition(a_marker);
+		RE::NiPoint3 markerPos = GetMarkerPosition(a_player, a_marker);
 
 		return playerPos.GetDistance(markerPos);
 	}
@@ -85,7 +114,7 @@ namespace util
 	inline float GetHeightDifferenceBetween(const RE::PlayerCharacter* a_player, const RE::TESObjectREFR* a_marker)
 	{
 		RE::NiPoint3 playerPos = GetRealPosition(a_player);
-		RE::NiPoint3 markerPos = GetRealPosition(a_marker);
+		RE::NiPoint3 markerPos = GetMarkerPosition(a_player, a_marker);
 
 		return markerPos.z - playerPos.z;
 	}
